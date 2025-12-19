@@ -1,17 +1,13 @@
-import { Redirect, Route } from 'react-router-dom';
-import Cookie from 'js-cookie';
+import {Redirect, Route} from 'react-router-dom'
+import Cookie from 'js-cookie'
 
-const ProtectedRoute = ({ component: Component, ...rest }) => {
-  const token = Cookie.get('jwt_token');
+const ProtectedRoute = props => {
+  const token = Cookie.get('jwt_token')
 
-  return (
-    <Route
-      {...rest}
-      render={props =>
-        token ? <Component {...props} /> : <Redirect to="/login" />
-      }
-    />
-  );
-};
+  if (token === undefined) {
+    return <Redirect to="/login" />
+  }
+  return <Route {...props} />
+}
 
-export default ProtectedRoute;
+export default ProtectedRoute
